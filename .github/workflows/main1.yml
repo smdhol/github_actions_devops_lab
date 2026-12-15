@@ -9,6 +9,17 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Test GitHub Secret
+        env:
+           SD_SECRET: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -n "$MY_TOKEN" ]; then
+            echo "Secret successfully accessed"  ${{ secrets.GITHUB_TOKEN }}
+          else
+            echo "Secret is missing"
+            exit 1
+          fi
+    
       - name: Checkout Repository
         uses: actions/checkout@v4
 
