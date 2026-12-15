@@ -14,7 +14,7 @@ jobs:
            SD_SECRET: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ -n "$SD_SECRET" ]; then
-            echo "Secret successfully accessed"  ${{ secrets.GITHUB_TOKEN }}
+            echo "Secret successfully accessed"  ${{ secrets.SD_SECRET }}
           else
             echo "Secret is missing"
             exit 1
