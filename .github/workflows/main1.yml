@@ -13,7 +13,7 @@ jobs:
         env:
            SD_SECRET: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [ -n "$MY_TOKEN" ]; then
+          if [ -n "$SD_SECRET" ]; then
             echo "Secret successfully accessed"  ${{ secrets.GITHUB_TOKEN }}
           else
             echo "Secret is missing"
