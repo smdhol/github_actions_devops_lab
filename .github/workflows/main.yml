@@ -1,23 +1,5 @@
 
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Welcome Message
-        run: echo "Hello! My first GitHub Actions pipeline"
-
-      - name: Check Runner
-        run: |
-          echo "I am running on GitHub hosted runner"
-          echo "Operating System:"
-          uname -a
-
-      - name: Check Current Directory
-        run: pwd
-
-      - name: List Files
-        run: ls -la
-
-
+     
 
 name: My-First-GitHub-Action
 
@@ -29,16 +11,27 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Welcome Message
-        run: echo "Hello! My first GitHub Actions pipeline"
+       - name: Checkout Repository
+        uses: actions/checkout@v4
 
-      - name: Check Runner
-        run: |
+       - name: Welcome Message
+         run: echo "Hello! My first GitHub Actions pipeline"
+
+       - name: Check Runner
+         run: |
           echo "I am running on GitHub hosted runner"
           echo "Operating System:"
           uname -a
 
-      - name: Check Current Directory
+       - name: Check Current Directory
+         run: pwd
+
+       - name: List Files
+         run: ls -la
+
+
+
+       - name: Check Current Directory
         run: pwd
 
       - name: List Files
