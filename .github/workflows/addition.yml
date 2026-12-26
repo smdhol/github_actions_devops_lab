@@ -1,0 +1,51 @@
+
+name: Addition Workflow
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: read
+
+jobs:
+  addition:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Perform Addition
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          python - <<'PY'
+          import os
+          import re
+
+          body = os.environ["ISSUE_BODY"]
+
+          def get_number(field):
+              pattern = rf"### {field}\s*\n+([+-]?\d+(?:\.\d+)?)"
+              match = re.search(pattern, body)
+
+              if not match:
+                  raise ValueError(f"Missing or invalid {field}")
+
+              return float(match.group(1))
+
+          num1 = get_number("First Number")
+          num2 = get_number("Second Number")
+
+          result = num1 + num2
+
+          print(f"First Number: {num1}")
+          print(f"Second Number: {num2}")
+          print(f"Addition Result: {result}")
+          PY
