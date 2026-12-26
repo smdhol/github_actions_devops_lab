@@ -1,1 +1,24 @@
 
+name: Addition Request
+description: Add two numbers
+title: "Addition Request"
+labels:
+  - addition
+
+body:
+  - type: input
+    id: number1
+    attributes:
+      label: First Number
+      placeholder: Enter first number
+    validations:
+      required: true
+
+  - type: input
+    id: number2
+    attributes:
+      label: Second Number
+      placeholder: Enter second number
+    validations:
+      required: true
+      
